@@ -1,0 +1,31 @@
+<div class="contenedor">
+  <button 
+    [class.btn-borrar]="estado === 'exito'"
+    [class.btn-cargar]="estado !== 'exito'"
+    [disabled]="estado === 'cargando'"
+    (click)="estado === 'exito' ? borrarDatos() : cargarDatos()">
+    {{ estado === 'exito' ? 'Borrar' : 'Cargar' }}
+  </button>
+
+  <div class="card-content">
+    <div class="lista-card" *ngIf="estado === 'exito'">
+      <div class="item" *ngFor="let item of elementos; let i = index">
+        <span [style.color]="'#9b2626'" [style.weight]="'bold'"><b>{{ i + 1 }}. {{ item }}</b></span>
+      </div>
+    </div>
+
+    <div class="no-datos" *ngIf="estado === 'pendiente' || estado === 'cargando'">
+      <p>No hay datos</p>
+    </div>
+  </div>
+
+  <hr class="divisor">
+
+  <div class="estado-footer">
+    <p *ngIf="estado === 'pendiente'">Pendiente...</p>
+    <p *ngFor="let item of elementos; let primero = first">
+      <ng-container *ngIf="primero">Listo</ng-container>
+    </p>
+    <p *ngIf="estado === 'cargando'">Cargando...</p>
+  </div>
+</div>
